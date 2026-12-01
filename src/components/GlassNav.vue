@@ -1,8 +1,9 @@
 <template>
   <div>
-    <!-- Desktop Bottom Nav Bar (Hidden on Mobile) -->
+    <!-- Desktop Bottom Nav Bar (Hidden on Mobile or Modal) -->
     <nav v-if="!isMobile" 
-         class="fixed bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-[999] select-none pointer-events-auto flex flex-col items-center gap-3" 
+         class="fixed bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-[999] select-none flex flex-col items-center gap-3 transition-all duration-500"
+         :class="isHiddenByModal ? 'opacity-0 pointer-events-none translate-y-12' : 'opacity-100 pointer-events-auto'"
          @mouseleave="exploreOpen = false">
       
       <!-- Desktop Horizontal Scrolling Explore Menu -->
@@ -104,12 +105,12 @@
           </div>
 
           <!-- Legal & Cookie Links (Mobile) -->
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/10 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">
-            <a href="#" @click.prevent="goToMobile('/privacy')" class="hover:text-white">Privacy</a>
-            <a href="#" @click.prevent="goToMobile('/cookies')" class="hover:text-white">Cookie</a>
-            <a href="#" @click.prevent="goToMobile('/legal')" class="hover:text-white">{{ lang === 'it' ? 'Note Legali' : 'Legal' }}</a>
-            <button type="button" @click="openCookiesMobile" class="text-[#e4ef39] uppercase text-left cursor-pointer">
-              {{ lang === 'it' ? 'Gestisci Cookie' : 'Cookie Settings' }}
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/10 font-mono text-[9px] tracking-[0.2em] uppercase text-white/35">
+            <button type="button" @click="openLegalMobile('privacy')" class="hover:text-white uppercase cursor-pointer">Privacy</button>
+            <button type="button" @click="openLegalMobile('cookies')" class="hover:text-white uppercase cursor-pointer">Cookie</button>
+            <button type="button" @click="openLegalMobile('legal')" class="hover:text-white uppercase cursor-pointer">{{ lang === 'it' ? 'Note' : 'Legal' }}</button>
+            <button type="button" @click="openCookiesMobile" class="text-white/55 hover:text-white uppercase cursor-pointer">
+              {{ lang === 'it' ? 'Preferenze' : 'Settings' }}
             </button>
           </div>
         </div>
@@ -128,7 +129,7 @@ import { useConsent } from '../composables/useConsent.js'
 const route = useRoute()
 const router = useRouter()
 const { t, lang } = useLang()
-const { openPreferences } = useConsent()
+const { openPreferences, openLegal } = useConsent()
 
 const exploreOpen = ref(false)
 const menuOpen = ref(false)
@@ -143,17 +144,23 @@ const checkMobile = () => {
   isMobile.value = window.innerWidth < 768
 }
 
+const onModalOpen = () => {
+  isHiddenByModal.value = true
+  exploreOpen.value = false
+}
+const onModalClose = () => { isHiddenByModal.value = false }
+
 onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
-  window.addEventListener('modal-open', () => isHiddenByModal.value = true)
-  window.addEventListener('modal-close', () => isHiddenByModal.value = false)
+  window.addEventListener('modal-open', onModalOpen)
+  window.addEventListener('modal-close', onModalClose)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', checkMobile)
-  window.removeEventListener('modal-open', () => isHiddenByModal.value = true)
-  window.removeEventListener('modal-close', () => isHiddenByModal.value = false)
+  window.removeEventListener('modal-open', onModalOpen)
+  window.removeEventListener('modal-close', onModalClose)
 })
 
 const isActive = (path) => {
@@ -186,6 +193,11 @@ const goToCategoryMobile = (slug) => {
 const openCookiesMobile = () => {
   menuOpen.value = false
   openPreferences()
+}
+
+const openLegalMobile = (tab) => {
+  menuOpen.value = false
+  openLegal(tab)
 }
 </script>
 

@@ -48,10 +48,10 @@
                   class="px-5 py-2.5 rounded-full bg-[#FF6500] text-black font-mono text-[10px] tracking-[0.2em] uppercase font-bold hover:brightness-110 transition-all cursor-pointer">
             {{ lang === 'it' ? 'Abilita YouTube' : 'Enable YouTube' }}
           </button>
-          <router-link to="/cookies"
-                       class="px-4 py-2.5 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 font-mono text-[10px] tracking-[0.2em] uppercase transition-all">
+          <button type="button" @click="openLegal('cookies')"
+                       class="px-4 py-2.5 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 font-mono text-[10px] tracking-[0.2em] uppercase transition-all cursor-pointer">
             Cookie Policy
-          </router-link>
+          </button>
         </div>
       </div>
     </div>
@@ -177,7 +177,7 @@ import { useConsent } from '../../composables/useConsent.js'
 
 const { lang } = useLang()
 const { isPlaying, tracks, playTrack, currentTrackIndex, currentTrack, mediaConsent } = useAudio()
-const { acceptAll } = useConsent()
+const { acceptAll, openLegal } = useConsent()
 
 // ─────────────────────────────────────────────────────────────
 // TRACKS — managed in useAudio.js

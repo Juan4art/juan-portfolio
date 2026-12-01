@@ -35,22 +35,18 @@
     <!-- ── Bottom Nav ────────────────────────────────────── -->
     <GlassNav />
 
-    <!-- Legal & Copyright Footer -->
+    <!-- Minimal Discreet Legal & Copyright Footer -->
     <footer
-      class="fixed bottom-2 right-8 md:bottom-2.5 md:right-auto md:left-1/2 md:-translate-x-1/2 z-[100] flex items-center gap-2 md:gap-3 text-[8px] md:text-[9px] tracking-[0.14em] uppercase font-mono transition-all duration-500 whitespace-nowrap"
-      :class="[(isHeaderHidden || forceHideHeader) ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto', isPlaying ? 'text-white/25' : 'text-white/45']"
+      class="fixed bottom-2 right-8 md:bottom-2.5 md:right-auto md:left-1/2 md:-translate-x-1/2 z-[100] flex items-center gap-2 text-[8px] md:text-[9px] tracking-[0.14em] uppercase font-mono transition-all duration-500 whitespace-nowrap"
+      :class="[(isHeaderHidden || forceHideHeader) ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto', isPlaying ? 'text-white/15' : 'text-white/25']"
     >
       <span class="pointer-events-none">&copy; {{ new Date().getFullYear() }} Juan Merla</span>
       <span class="opacity-40 pointer-events-none">·</span>
-      <router-link to="/privacy" class="hover:text-white transition-colors">Privacy</router-link>
+      <button type="button" @click="openLegal('privacy')" class="hover:text-white/75 transition-colors cursor-pointer uppercase">Privacy</button>
       <span class="opacity-40 pointer-events-none">·</span>
-      <router-link to="/cookies" class="hover:text-white transition-colors">Cookie</router-link>
+      <button type="button" @click="openLegal('cookies')" class="hover:text-white/75 transition-colors cursor-pointer uppercase">Cookie</button>
       <span class="opacity-40 pointer-events-none">·</span>
-      <router-link to="/legal" class="hover:text-white transition-colors">{{ lang === 'it' ? 'Note Legali' : 'Legal' }}</router-link>
-      <span class="hidden md:inline opacity-40 pointer-events-none">·</span>
-      <button type="button" @click="openPreferences" class="hidden md:inline hover:text-[#e4ef39] transition-colors cursor-pointer uppercase">
-        {{ lang === 'it' ? 'Gestisci Cookie' : 'Cookie Settings' }}
-      </button>
+      <button type="button" @click="openLegal('legal')" class="hover:text-white/75 transition-colors cursor-pointer uppercase">{{ lang === 'it' ? 'Note' : 'Legal' }}</button>
     </footer>
 
     <!-- ── Language toggle — responsive placement ──────────── -->
@@ -78,6 +74,7 @@
     <PhysicsCursor />
     <MediaPlayer :isHidden="isHeaderHidden || forceHideHeader" />
     <CookieBanner />
+    <LegalColophon />
   </div>
 </template>
 
@@ -88,6 +85,7 @@ import GlassNav from './components/GlassNav.vue'
 import PhysicsCursor from './components/PhysicsCursor.vue'
 import MediaPlayer from './components/MediaPlayer.vue'
 import CookieBanner from './components/CookieBanner.vue'
+import LegalColophon from './components/LegalColophon.vue'
 import { useLang } from './composables/useLang.js'
 import { useAudio } from './composables/useAudio.js'
 import { useConsent } from './composables/useConsent.js'
@@ -95,7 +93,7 @@ import { useRouter } from 'vue-router'
 
 const { lang, t, toggleLang } = useLang()
 const { isPlaying, initYouTubeAPI } = useAudio()
-const { mediaConsent, openPreferences } = useConsent()
+const { mediaConsent, openLegal } = useConsent()
 const router = useRouter()
 
 const goTo = (path) => {

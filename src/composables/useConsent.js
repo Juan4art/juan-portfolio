@@ -9,6 +9,10 @@ const mediaConsent = ref(false)
 const isBannerOpen = ref(false)
 const isPreferencesOpen = ref(false)
 
+// Legal / Colophon modal state
+const isLegalOpen = ref(false)
+const activeLegalTab = ref('privacy') // 'privacy' | 'cookies' | 'legal'
+
 function loadStoredConsent() {
   if (typeof window === 'undefined') return
   try {
@@ -98,16 +102,35 @@ export function useConsent() {
     isPreferencesOpen.value = false
   }
 
+  const openLegal = (tab = 'privacy') => {
+    activeLegalTab.value = ['privacy', 'cookies', 'legal'].includes(tab) ? tab : 'privacy'
+    isLegalOpen.value = true
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('modal-open'))
+    }
+  }
+
+  const closeLegal = () => {
+    isLegalOpen.value = false
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('modal-close'))
+    }
+  }
+
   return {
     hasDecided,
     mediaConsent,
     isBannerOpen,
     isPreferencesOpen,
+    isLegalOpen,
+    activeLegalTab,
     acceptAll,
     rejectAll,
     dismissWithDefault,
     savePreferences,
     openPreferences,
-    closeBanner
+    closeBanner,
+    openLegal,
+    closeLegal
   }
 }
