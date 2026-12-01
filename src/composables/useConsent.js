@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-const CONSENT_STORAGE_KEY = 'blustoodio_cookie_consent_v1'
+const CONSENT_STORAGE_KEY = 'juanmerla_cookie_consent_v1'
 // Garante Privacy 2021 Guidelines: re-prompt consent after 6 months (180 days)
 const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000
 

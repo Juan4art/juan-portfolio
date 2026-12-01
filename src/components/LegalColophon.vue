@@ -11,7 +11,7 @@
         <div class="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div class="flex items-center gap-4">
             <span class="font-mono text-[10px] tracking-[0.28em] uppercase text-white/40">
-              Colophon // Blu Stoodio
+              Colophon // Juan Merla
             </span>
           </div>
 
@@ -75,7 +75,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Titolare del Trattamento</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                Juan Merla (Brescia, Italia) — portfolio personale <em>blu stoodio</em>. Contatto: <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>.
+                Juan Merla (Brescia, Italia) — portfolio personale (<em>juanmerla.com</em>). Contatto: <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>.
               </p>
             </div>
             <div class="py-5">
@@ -100,7 +100,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Data Controller</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                Juan Merla (Brescia, Italy) — personal portfolio <em>blu stoodio</em>. Contact: <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>.
+                Juan Merla (Brescia, Italy) — personal portfolio (<em>juanmerla.com</em>). Contact: <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>.
               </p>
             </div>
             <div class="py-5">
@@ -150,7 +150,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Tecnici &amp; Analisi Cookieless (Sempre attivi)</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                <code>blustoodio_cookie_consent_v1</code> (localStorage, 180 giorni) memorizza la tua scelta di consenso. Vercel Web Analytics raccoglie statistiche aggregate prive di cookie. Nessun dato di profilazione viene salvato.
+                <code>juanmerla_cookie_consent_v1</code> (localStorage, 180 giorni) memorizza la tua scelta di consenso. Vercel Web Analytics raccoglie statistiche aggregate prive di cookie. Nessun dato di profilazione viene salvato.
               </p>
             </div>
             <div class="py-5">
@@ -165,7 +165,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Technical &amp; Cookieless (Always active)</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                <code>blustoodio_cookie_consent_v1</code> (localStorage, 180 days) stores your consent preference. Vercel Web Analytics collects aggregated, cookie-free metrics.
+                <code>juanmerla_cookie_consent_v1</code> (localStorage, 180 days) stores your consent preference. Vercel Web Analytics collects aggregated, cookie-free metrics.
               </p>
             </div>
             <div class="py-5">
@@ -183,7 +183,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Natura del Sito &amp; Titolarità</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                Portfolio personale e accademico di <strong>Juan Merla</strong> (<em>blu stoodio</em>, Brescia — <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>), privo di finalità commerciali dirette, senza vendite online e senza Partita IVA (art. 35 DPR 633/1972, D.Lgs. 70/2003). Non costituisce testata giornalistica (L. 62/2001).
+                Portfolio personale e accademico di <strong>Juan Merla</strong> (Brescia — <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>), privo di finalità commerciali dirette, senza vendite online e senza Partita IVA (art. 35 DPR 633/1972, D.Lgs. 70/2003). Non costituisce testata giornalistica (L. 62/2001).
               </p>
             </div>
             <div class="py-5">
@@ -210,7 +210,7 @@
             <div class="py-5">
               <h2 class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/85 mb-2">01 · Website Nature</h2>
               <p class="font-sans text-xs leading-relaxed text-white/60">
-                Personal and academic creative portfolio of <strong>Juan Merla</strong> (<em>blu stoodio</em>, Brescia, Italy — <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>). Non-commercial showcase with no e-commerce and no VAT registration.
+                Personal and academic creative portfolio of <strong>Juan Merla</strong> (Brescia, Italy — <a href="mailto:juan.merla23@gmail.com" class="text-white underline underline-offset-4">juan.merla23@gmail.com</a>). Non-commercial showcase with no e-commerce and no VAT registration.
               </p>
             </div>
             <div class="py-5">

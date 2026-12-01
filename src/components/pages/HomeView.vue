@@ -12,7 +12,7 @@
       {{ t.heroCollection }}
     </div>
     <div class="absolute right-10 top-1/2 -translate-y-1/2 text-white/30 text-[10px] font-mono tracking-[0.25em] uppercase" style="text-shadow: 0 2px 10px rgba(255,255,255,0.2);">
-      {{ t.heroBlustoodio }}
+      {{ t.heroAuthor }}
     </div>
     <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/20 text-[9px] font-mono tracking-[0.3em] uppercase">
       {{ t.heroScroll }}
