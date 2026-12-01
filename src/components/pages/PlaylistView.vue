@@ -26,27 +26,54 @@
         </div>
       </div>
 
-      <p class="text-white/40 font-varela text-sm tracking-widest uppercase mb-12">
+      <p class="text-white/40 font-varela text-sm tracking-widest uppercase mb-8">
         {{ currentTrackCount }} {{ lang === 'it' ? 'brani selezionati' : 'curated tracks' }}
       </p>
+
+      <!-- YouTube Media Consent Notice (when external media is blocked by default) -->
+      <div v-if="!mediaConsent"
+           class="mb-10 p-5 md:p-6 rounded-2xl border border-[#FF6500]/30 bg-[#0d0d0d] flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+        <div class="flex flex-col gap-1">
+          <span class="text-[#FF6500] font-mono text-[10px] tracking-[0.2em] uppercase font-bold">
+            {{ lang === 'it' ? 'Contenuto multimediale di terze parti bloccato' : 'Third-party media content blocked' }}
+          </span>
+          <p class="text-white/75 font-varela text-xs md:text-sm leading-relaxed max-w-2xl">
+            {{ lang === 'it'
+              ? 'La riproduzione audio e le copertine utilizzano YouTube (Google LLC), che può installare cookie e trasmettere l’indirizzo IP. Abilita i cookie multimediali per ascoltare i brani.'
+              : 'Audio playback and thumbnails rely on YouTube (Google LLC), which may set cookies and process your IP address. Enable media cookies to play tracks.' }}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button @click="acceptAll"
+                  class="px-5 py-2.5 rounded-full bg-[#FF6500] text-black font-mono text-[10px] tracking-[0.2em] uppercase font-bold hover:brightness-110 transition-all cursor-pointer">
+            {{ lang === 'it' ? 'Abilita YouTube' : 'Enable YouTube' }}
+          </button>
+          <router-link to="/cookies"
+                       class="px-4 py-2.5 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 font-mono text-[10px] tracking-[0.2em] uppercase transition-all">
+            Cookie Policy
+          </router-link>
+        </div>
+      </div>
     </div>
 
     <!-- ── Now Playing Graphic ─────────────────────────────── -->
     <div class="w-full max-w-5xl mb-12 animate-fade-up" style="animation-delay:0.12s;opacity:0">
       <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0a0a0a] min-h-[300px] md:min-h-[400px] flex items-center justify-center group">
         
-        <!-- Blurred background cover -->
+        <!-- Blurred background cover (only loaded with media consent) -->
         <div class="absolute inset-0 z-0">
-          <img :src="`https://img.youtube.com/vi/${currentTrack.videoId}/mqdefault.jpg`" :alt="currentTrack.title" 
+          <img v-if="mediaConsent"
+               :src="`https://img.youtube.com/vi/${currentTrack.videoId}/mqdefault.jpg`" :alt="currentTrack.title" 
                class="w-full h-full object-cover scale-150 blur-3xl opacity-20 transition-all duration-700" 
                :class="isPlaying ? 'scale-[1.6] opacity-40' : ''" />
+          <div v-else class="w-full h-full bg-gradient-to-br from-[#1f1006] via-[#0a0a0a] to-[#050505] opacity-80"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"></div>
         </div>
 
         <!-- Content -->
         <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-16 p-8 md:p-16 w-full">
           <!-- Spinning Vinyl / Cover -->
-          <div class="relative w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-full border border-white/10 shadow-2xl overflow-hidden [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
+          <div class="relative w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-full border border-white/10 shadow-2xl overflow-hidden [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] bg-[#111]"
                :class="isPlaying ? 'animate-spin-slow' : ''" style="animation-duration: 8s;">
             <!-- Vinyl grooves -->
             <div class="absolute inset-0 rounded-full border-[10px] border-[#050505]/80 z-20 pointer-events-none"></div>
@@ -55,8 +82,12 @@
             <div class="absolute inset-0 rounded-full border-[72px] border-white/5 z-20 pointer-events-none"></div>
             <!-- Center hole -->
             <div class="absolute inset-0 m-auto w-4 h-4 bg-[#050505] rounded-full z-30 shadow-inner"></div>
-            <img :src="`https://img.youtube.com/vi/${currentTrack.videoId}/mqdefault.jpg`" :alt="currentTrack.title" 
+            <img v-if="mediaConsent"
+                 :src="`https://img.youtube.com/vi/${currentTrack.videoId}/mqdefault.jpg`" :alt="currentTrack.title" 
                  class="w-full h-full object-cover scale-[1.35] transition-transform duration-700" />
+            <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-tr from-[#181818] via-[#111] to-[#261204]">
+              <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#FF6500]/20 border border-[#FF6500]/40"></div>
+            </div>
           </div>
 
           <!-- Info -->
@@ -104,7 +135,10 @@
         <!-- Artwork placeholder -->
         <div class="w-10 h-10 md:w-12 md:h-12 rounded-md shrink-0 overflow-hidden bg-white/5 border flex items-center justify-center transition-colors [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)]"
              :class="i === currentTrackIndex ? 'border-[#FF6500]/40' : 'border-white/10 group-hover:border-[#FF6500]/40'">
-          <img :src="`https://img.youtube.com/vi/${track.videoId}/mqdefault.jpg`" :alt="track.title" class="w-full h-full object-cover scale-[1.35]" />
+          <img v-if="mediaConsent" :src="`https://img.youtube.com/vi/${track.videoId}/mqdefault.jpg`" :alt="track.title" class="w-full h-full object-cover scale-[1.35]" />
+          <svg v-else class="w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
         </div>
 
         <!-- Title & Artist -->
@@ -136,12 +170,14 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useLang } from '../../composables/useLang.js'
 import { useAudio } from '../../composables/useAudio.js'
+import { useConsent } from '../../composables/useConsent.js'
 
 const { lang } = useLang()
-const { isPlaying, tracks, playTrack, currentTrackIndex, currentTrack } = useAudio()
+const { isPlaying, tracks, playTrack, currentTrackIndex, currentTrack, mediaConsent } = useAudio()
+const { acceptAll } = useConsent()
 
 // ─────────────────────────────────────────────────────────────
 // TRACKS — managed in useAudio.js

@@ -35,11 +35,23 @@
     <!-- ── Bottom Nav ────────────────────────────────────── -->
     <GlassNav />
 
-    <!-- Copyright Footer -->
-    <div class="fixed bottom-4 left-4 md:bottom-6 md:left-8 z-[100] text-[9px] tracking-[0.15em] uppercase font-mono pointer-events-none transition-all duration-500" 
-         :class="[(isHeaderHidden || forceHideHeader) ? 'opacity-0' : 'opacity-100', isPlaying ? 'text-white/10 blur-[1px]' : 'text-white/30']">
-      &copy; {{ new Date().getFullYear() }} Juan Merla
-    </div>
+    <!-- Legal & Copyright Footer -->
+    <footer
+      class="fixed bottom-2 right-8 md:bottom-2.5 md:right-auto md:left-1/2 md:-translate-x-1/2 z-[100] flex items-center gap-2 md:gap-3 text-[8px] md:text-[9px] tracking-[0.14em] uppercase font-mono transition-all duration-500 whitespace-nowrap"
+      :class="[(isHeaderHidden || forceHideHeader) ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto', isPlaying ? 'text-white/25' : 'text-white/45']"
+    >
+      <span class="pointer-events-none">&copy; {{ new Date().getFullYear() }} Juan Merla</span>
+      <span class="opacity-40 pointer-events-none">·</span>
+      <router-link to="/privacy" class="hover:text-white transition-colors">Privacy</router-link>
+      <span class="opacity-40 pointer-events-none">·</span>
+      <router-link to="/cookies" class="hover:text-white transition-colors">Cookie</router-link>
+      <span class="opacity-40 pointer-events-none">·</span>
+      <router-link to="/legal" class="hover:text-white transition-colors">{{ lang === 'it' ? 'Note Legali' : 'Legal' }}</router-link>
+      <span class="hidden md:inline opacity-40 pointer-events-none">·</span>
+      <button type="button" @click="openPreferences" class="hidden md:inline hover:text-[#e4ef39] transition-colors cursor-pointer uppercase">
+        {{ lang === 'it' ? 'Gestisci Cookie' : 'Cookie Settings' }}
+      </button>
+    </footer>
 
     <!-- ── Language toggle — responsive placement ──────────── -->
     <button
@@ -65,6 +77,7 @@
     <div id="youtube-player-container" class="absolute w-[1px] h-[1px] opacity-0 pointer-events-none -z-50 overflow-hidden"></div>
     <PhysicsCursor />
     <MediaPlayer :isHidden="isHeaderHidden || forceHideHeader" />
+    <CookieBanner />
   </div>
 </template>
 
@@ -74,12 +87,15 @@ import GridPreloader from './components/GridPreloader.vue'
 import GlassNav from './components/GlassNav.vue'
 import PhysicsCursor from './components/PhysicsCursor.vue'
 import MediaPlayer from './components/MediaPlayer.vue'
+import CookieBanner from './components/CookieBanner.vue'
 import { useLang } from './composables/useLang.js'
 import { useAudio } from './composables/useAudio.js'
+import { useConsent } from './composables/useConsent.js'
 import { useRouter } from 'vue-router'
 
 const { lang, t, toggleLang } = useLang()
-const { isPlaying } = useAudio()
+const { isPlaying, initYouTubeAPI } = useAudio()
+const { mediaConsent, openPreferences } = useConsent()
 const router = useRouter()
 
 const goTo = (path) => {
@@ -91,18 +107,25 @@ const isHeaderHidden = ref(false)
 const forceHideHeader = ref(false)
 const isControlsReady = ref(false)
 
+const onModalOpen = () => { forceHideHeader.value = true }
+const onModalClose = () => { forceHideHeader.value = false }
+
 onMounted(() => {
   setTimeout(() => {
     isControlsReady.value = true
   }, 1800)
 
-  window.addEventListener('modal-open', () => forceHideHeader.value = true)
-  window.addEventListener('modal-close', () => forceHideHeader.value = false)
+  if (mediaConsent.value) {
+    initYouTubeAPI()
+  }
+
+  window.addEventListener('modal-open', onModalOpen)
+  window.addEventListener('modal-close', onModalClose)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('modal-open', () => forceHideHeader.value = true)
-  window.removeEventListener('modal-close', () => forceHideHeader.value = false)
+  window.removeEventListener('modal-open', onModalOpen)
+  window.removeEventListener('modal-close', onModalClose)
 })
 </script>
 

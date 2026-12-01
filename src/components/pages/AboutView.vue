@@ -93,7 +93,6 @@
             <template v-for="({w,i}) in contactBlock.title" :key="'ct'+i"><span class="word-hl" :style="`--i:${i}`">{{ w }}</span>{{ ' ' }}</template>
           </h2>
           <ul class="text-xs sm:text-sm md:text-base font-varela flex flex-col leading-relaxed tracking-tight text-white/90">
-            <li class="hover-stamp-block w-fit whitespace-nowrap"><a href="tel:+393270746059" class="hover:text-white transition-colors"><template v-for="({w,i}) in contactBlock.phone" :key="'cp'+i"><span class="word-hl" :style="`--i:${i}`">{{ w }}</span>{{ ' ' }}</template></a></li>
             <li class="hover-stamp-block w-fit whitespace-nowrap"><a href="mailto:juan.merla23@gmail.com" class="hover:text-white transition-colors"><template v-for="({w,i}) in contactBlock.email" :key="'ce'+i"><span class="word-hl" :style="`--i:${i}`">{{ w }}</span>{{ ' ' }}</template></a></li>
             <li class="hover-stamp-block w-fit whitespace-nowrap"><template v-for="({w,i}) in contactBlock.city" :key="'cc'+i"><span class="word-hl" :style="`--i:${i}`">{{ w }}</span>{{ ' ' }}</template></li>
           </ul>
@@ -179,13 +178,12 @@ const langBlock = computed(() => {
 })
 
 const contactBlock = computed(() => {
-  const [title, phone, email, city] = makeBlock([
+  const [title, email, city] = makeBlock([
     t.value.aboutText.contactTitle,
-    t.value.aboutText.contactPhone,
     t.value.aboutText.contactEmail,
     t.value.aboutText.contactCity
   ])
-  return { title, phone, email, city }
+  return { title, email, city }
 })
 
 const photoRef = ref(null)

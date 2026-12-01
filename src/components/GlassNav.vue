@@ -102,6 +102,16 @@
               {{ t.categories[slug]?.title }}
             </a>
           </div>
+
+          <!-- Legal & Cookie Links (Mobile) -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/10 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">
+            <a href="#" @click.prevent="goToMobile('/privacy')" class="hover:text-white">Privacy</a>
+            <a href="#" @click.prevent="goToMobile('/cookies')" class="hover:text-white">Cookie</a>
+            <a href="#" @click.prevent="goToMobile('/legal')" class="hover:text-white">{{ lang === 'it' ? 'Note Legali' : 'Legal' }}</a>
+            <button type="button" @click="openCookiesMobile" class="text-[#e4ef39] uppercase text-left cursor-pointer">
+              {{ lang === 'it' ? 'Gestisci Cookie' : 'Cookie Settings' }}
+            </button>
+          </div>
         </div>
 
       </div>
@@ -113,10 +123,12 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLang } from '../composables/useLang.js'
+import { useConsent } from '../composables/useConsent.js'
 
 const route = useRoute()
 const router = useRouter()
 const { t, lang } = useLang()
+const { openPreferences } = useConsent()
 
 const exploreOpen = ref(false)
 const menuOpen = ref(false)
@@ -169,6 +181,11 @@ const goToCategory = (slug) => {
 const goToCategoryMobile = (slug) => {
   menuOpen.value = false
   goToCategory(slug)
+}
+
+const openCookiesMobile = () => {
+  menuOpen.value = false
+  openPreferences()
 }
 </script>
 

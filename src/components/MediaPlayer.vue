@@ -17,9 +17,11 @@
     </div>
 
     <!-- The actual button -->
-    <div 
+    <button
+      type="button"
       class="select-none cursor-pointer flex items-center gap-[3px] group hover:scale-105 h-[40px] px-5 rounded-full border border-white/10 bg-black/95 hover:bg-black/100 hover:border-white/20 shadow-2xl transition-all duration-300"
-      title="Music"
+      :title="mediaConsent ? (isPlaying ? 'Pause' : 'Play') : 'Audio YouTube (consenso richiesto)'"
+      :aria-label="mediaConsent ? (isPlaying ? 'Pause music' : 'Play music') : 'Enable YouTube audio consent'"
       @click="togglePlay"
     >
       <!-- Dot Matrix Equalizer -->
@@ -31,7 +33,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </button>
 
     <!-- Title (Bottom) -->
     <div class="relative h-3 md:h-3.5 w-[200px] md:w-[300px] overflow-hidden text-[9px] md:text-[10px] uppercase tracking-widest font-mono select-none text-left transition-opacity duration-300"
@@ -59,7 +61,7 @@ const props = defineProps({
   }
 })
 
-const { isPlaying, togglePlay, currentTrack, next, prev } = useAudio()
+const { isPlaying, togglePlay, currentTrack, next, prev, mediaConsent } = useAudio()
 
 const scrollDirection = ref('down')
 let wheelTimeout = null

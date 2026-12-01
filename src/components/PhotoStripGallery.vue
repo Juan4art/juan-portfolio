@@ -309,7 +309,7 @@ onUnmounted(() => {
   right: 0;
   text-align: center;
   white-space: nowrap;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.1em;
